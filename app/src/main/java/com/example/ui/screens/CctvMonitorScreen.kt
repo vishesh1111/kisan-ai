@@ -91,7 +91,7 @@ fun CctvMonitorScreen(
                         )
                     }
                     Text(
-                        "Click to Start Camera Feed\n(For Demo: Place video in res/raw/cctv.mp4)",
+                        "Click to Start Camera Feed\n(For Demo: Place video in res/raw/vid1.mp4)",
                         color = Color.Gray,
                         fontSize = 12.sp,
                         modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp)
@@ -108,7 +108,7 @@ fun CctvMonitorScreen(
                             }
                         },
                         update = { videoView ->
-                            val rawId = if (useMountingVideo) com.example.R.raw.cctv_mounting else com.example.R.raw.cctv
+                            val rawId = if (useMountingVideo) com.example.R.raw.vid2 else com.example.R.raw.vid1
                             val uri = android.net.Uri.parse("android.resource://${videoView.context.packageName}/$rawId")
                             videoView.setVideoURI(uri)
                         },
