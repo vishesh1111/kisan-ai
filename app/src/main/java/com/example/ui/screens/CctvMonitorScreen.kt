@@ -83,7 +83,7 @@ fun CctvMonitorScreen(
                     androidx.compose.ui.viewinterop.AndroidView(
                         factory = { context ->
                             android.widget.VideoView(context).apply {
-                                val rawId = if (useMountingVideo) com.example.R.raw.cctv_mounting else com.example.R.raw.cctv
+                                val rawId = if (useMountingVideo) com.example.R.raw.vid2 else com.example.R.raw.vid1
                                 val uri = android.net.Uri.parse("android.resource://${context.packageName}/$rawId")
                                 setVideoURI(uri)
                                 setOnPreparedListener { mp ->

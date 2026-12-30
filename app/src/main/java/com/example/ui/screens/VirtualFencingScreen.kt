@@ -54,7 +54,7 @@ fun VirtualFencingScreen(onBack: () -> Unit) {
     
     var breachPopup by remember { mutableStateOf<BreachDetails?>(null) }
     
-    var selectedVideoId by remember { mutableStateOf(R.raw.clip_01) }
+    var selectedVideoId by remember { mutableStateOf(R.raw.vid3) }
 
     // Mock cow database for hackathon demo
     val mockCows = listOf("Bella (ID: TAG-492)", "Bessie (ID: TAG-102)", "Daisy (ID: TAG-833)", "Luna (ID: TAG-771)")
@@ -205,7 +205,7 @@ fun VirtualFencingScreen(onBack: () -> Unit) {
             
             // Camera selector tabs
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                val cams = listOf(R.raw.clip_01 to "Cam 1", R.raw.clip_02 to "Cam 2", R.raw.clip_03 to "Cam 3")
+                val cams = listOf(R.raw.vid3 to "Cam 1", R.raw.vid4 to "Cam 2", R.raw.vid5 to "Cam 3")
                 cams.forEach { (id, label) ->
                     val hasFence = fences[id] != null
                     val isSelected = selectedVideoId == id
@@ -314,8 +314,8 @@ fun VirtualFencingScreen(onBack: () -> Unit) {
                     if (isMonitoring && breachDetected) {
                         if (breachPopup == null) {
                             val camName = when(selectedVideoId) {
-                                R.raw.clip_01 -> "Cam 1"
-                                R.raw.clip_02 -> "Cam 2"
+                                R.raw.vid3 -> "Cam 1"
+                                R.raw.vid4 -> "Cam 2"
                                 else -> "Cam 3"
                             }
                             breachPopup = BreachDetails(mockCows.random(), camName)
